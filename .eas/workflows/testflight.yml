@@ -1,0 +1,21 @@
+# Builds the iOS app on Expo's servers and sends it to TestFlight.
+# Run manually: npx eas-cli workflow:run testflight.yml
+# Needs the one-time `eas build -p ios --profile production --auto-submit`
+# from a computer first, which sets up signing and the App Store Connect key.
+name: iOS to TestFlight
+
+jobs:
+  build_ios:
+    name: Build iOS app
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  testflight:
+    name: Send to TestFlight
+    needs: [build_ios]
+    type: testflight
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      changelog: Latest Slipcard build.

@@ -1,0 +1,80 @@
+{
+  "expo": {
+    "name": "Slipcard",
+    "slug": "slipcard",
+    "scheme": "slipcard",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F5F4EE",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "bignifs.slipcard",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "bignifs.slipcard",
+      "adaptiveIcon": {
+        "backgroundColor": "#143829",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "headers": {
+            "Cross-Origin-Embedder-Policy": "credentialless",
+            "Cross-Origin-Opener-Policy": "same-origin"
+          }
+        }
+      ],
+      "expo-status-bar",
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-font",
+      "expo-localization",
+      "expo-system-ui",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 140,
+          "backgroundColor": "#F5F4EE",
+          "dark": {
+            "backgroundColor": "#111110"
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Slipcard uses your photos so you can add your business logo to invoices and receipts."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "Slipcard saves receipt images to your photos when you tap Save image.",
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
