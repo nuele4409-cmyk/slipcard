@@ -105,3 +105,7 @@ docs/           Launch checklist and privacy policy draft
 ## Status
 
 Feature-complete and preparing for TestFlight and Google Play testing. See [docs/launch-checklist.md](docs/launch-checklist.md) for the remaining steps.
+
+## License
+
+Copyright (c) 2026 nuele4409-cmyk. All rights reserved. The code is public to view; reuse needs written permission. See [LICENSE](LICENSE).
