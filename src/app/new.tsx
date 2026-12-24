@@ -240,14 +240,9 @@ export default function Builder() {
                 ))}
               </View>
             ) : null}
-            <View style={styles.pair}>
-              <View style={{ flex: 1 }}>
-                <TextField label="WhatsApp number" value={draft.clientPhone} onChangeText={(t) => patch({ clientPhone: t })} keyboardType="phone-pad" placeholder="+234…" />
-              </View>
-              <View style={{ flex: 1 }}>
-                <TextField label="Tax ID (optional)" value={draft.clientTaxId} onChangeText={(t) => patch({ clientTaxId: t })} placeholder="VAT, EIN, TIN" autoCapitalize="characters" />
-              </View>
-            </View>
+            {/* full width each: a whole phone number and a whole tax ID never fit side by side on a phone */}
+            <TextField label="WhatsApp number" value={draft.clientPhone} onChangeText={(t) => patch({ clientPhone: t })} keyboardType="phone-pad" placeholder="+234…" />
+            <TextField label="Tax ID (optional)" value={draft.clientTaxId} onChangeText={(t) => patch({ clientTaxId: t })} placeholder="VAT, EIN, TIN" autoCapitalize="characters" />
             <View style={{ gap: 8 }}>
               <Txt v="eyebrow" color={colors.inkSecondary}>
                 Currency · {currencyInfo(draft.currency).name}
